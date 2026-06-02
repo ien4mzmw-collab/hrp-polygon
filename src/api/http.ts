@@ -1,6 +1,5 @@
 import axios, { type InternalAxiosRequestConfig } from 'axios'
-
-const TOKEN_STORAGE_KEY = 'user-token'
+import { STORAGE_TOKEN_KEY } from '../constants/storage'
 
 const http = axios.create({
   baseURL: 'https://app-api-uat.chaintechdev.com/hrp_api/api/eng/',
@@ -8,7 +7,7 @@ const http = axios.create({
 })
 
 http.interceptors.request.use((config: InternalAxiosRequestConfig) => {
-  const token = localStorage.getItem(TOKEN_STORAGE_KEY)
+  const token = localStorage.getItem(STORAGE_TOKEN_KEY)
   if (token) {
     config.headers.Authorization = 'Bearer ' + token
   }
