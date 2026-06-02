@@ -11,6 +11,8 @@ export interface ProjectItem {
   startDate: string
   expectedEndDate: string
   modifiedDate: string
+  longitude: number | string | null
+  latitude: number | string | null
 }
 
 export interface CompanyProjects {
@@ -18,4 +20,23 @@ export interface CompanyProjects {
   companyName: string
   organizationId: string
   projects: ProjectItem[]
+}
+
+export interface PartCoordinate {
+  lon: number
+  lat: number
+}
+
+export interface PartItem {
+  partUUID: string
+  projectUUID: string
+  partName: string
+  coordinates: PartCoordinate[]
+}
+
+export interface PartIndexProjectItem {
+  projectUUID: string
+  projectName: string
+  projectCode: string
+  parts: PartItem[]
 }

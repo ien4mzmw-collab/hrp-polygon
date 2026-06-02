@@ -20,6 +20,12 @@ const router = createRouter({
       component: () => import('../views/ProjectSelectionView.vue'),
       meta: { requiresAuth: true },
     },
+    {
+      path: '/projects/:projectUUID/map',
+      name: 'project-map',
+      component: () => import('../views/ProjectMapView.vue'),
+      meta: { requiresAuth: true },
+    },
   ],
 })
 

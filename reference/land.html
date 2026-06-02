@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>香港地圖 - Leaflet with WGS84</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        #map {
+            width: 100%;
+            height: 100vh;
+        }
+        .info-panel {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            z-index: 1000;
+            max-width: 250px;
+        }
+        .info-panel h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+        }
+        .info-panel p {
+            margin: 5px 0;
+            font-size: 12px;
+        }
+        @media (max-width: 600px) {
+            .info-panel {
+                top: auto;
+                bottom: 10px;
+                right: 10px;
+                left: 10px;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <div class="info-panel">
+        <h3>香港地理數據地圖</h3>
+        <p><strong>坐標系統:</strong> WGS84</p>
+        <p><strong>縮放層級:</strong> 10-20</p>
+        <p id="coords"></p>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // 初始化地圖，中心點設在香港
+        const map = L.map('map', {
+            center: [22.3193, 114.1694], // 香港中心坐標
+            zoom: 12,
+            minZoom: 10,
+            maxZoom: 20
+        });
+
+        // 添加香港地理數據地圖圖層
+        const version = 'v1.0.0'; // API 版本
+        
+        L.tileLayer(`https://mapapi.geodata.gov.hk/gs/api/${version}/xyz/basemap/WGS84/{z}/{x}/{y}.png`, {
+            attribution: '© 地政總署 香港特別行政區政府',
+            minZoom: 10,
+            maxZoom: 20
+        }).addTo(map);
+
+        // 顯示當前坐標
+        const coordsElement = document.getElementById('coords');
+        map.on('mousemove', function(e) {
+            coordsElement.innerHTML = `<strong>坐標:</strong><br>緯度: ${e.latlng.lat.toFixed(5)}<br>經度: ${e.latlng.lng.toFixed(5)}`;
+        });
+
+        // 添加縮放控制顯示
+        map.on('zoomend', function() {
+            console.log('當前縮放層級:', map.getZoom());
+        });
+
+        // 添加一個標記示例（可選）
+        const marker = L.marker([22.3193, 114.1694]).addTo(map);
+        marker.bindPopup('<b>香港</b><br>Hong Kong').openPopup();
+    </script>
+</body>
+</html>
